@@ -1,0 +1,125 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: jamanas-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: Jamanas
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./database/setup.sql:/docker-entrypoint-initdb.d/init.sql
+      - mysql_data:/var/lib/mysql
+    networks:
+      - jamanas-network
+
+  service-registry:
+    image: openjdk:17-jdk-slim
+    container_name: jamanas-eureka
+    working_dir: /app
+    volumes:
+      - ./service-registry:/app
+    ports:
+      - "8761:8761"
+    command: ["mvn", "spring-boot:run"]
+    depends_on:
+      - mysql
+    networks:
+      - jamanas-network
+
+  api-gateway:
+    image: openjdk:17-jdk-slim
+    container_name: jamanas-gateway
+    working_dir: /app
+    volumes:
+      - ./api-gateway:/app
+    ports:
+      - "8080:8080"
+    command: ["mvn", "spring-boot:run"]
+    depends_on:
+      - service-registry
+    networks:
+      - jamanas-network
+
+  product-service:
+    image: openjdk:17-jdk-slim
+    container_name: jamanas-product-service
+    working_dir: /app
+    volumes:
+      - ./backend/product-service:/app
+    ports:
+      - "8001:8001"
+    command: ["mvn", "spring-boot:run"]
+    depends_on:
+      - mysql
+      - service-registry
+    networks:
+      - jamanas-network
+
+  user-service:
+    image: openjdk:17-jdk-slim
+    container_name: jamanas-user-service
+    working_dir: /app
+    volumes:
+      - ./backend/user-service:/app
+    ports:
+      - "8002:8002"
+    command: ["mvn", "spring-boot:run"]
+    depends_on:
+      - mysql
+      - service-registry
+    networks:
+      - jamanas-network
+
+  order-service:
+    image: openjdk:17-jdk-slim
+    container_name: jamanas-order-service
+    working_dir: /app
+    volumes:
+      - ./backend/order-service:/app
+    ports:
+      - "8003:8003"
+    command: ["mvn", "spring-boot:run"]
+    depends_on:
+      - mysql
+      - service-registry
+    networks:
+      - jamanas-network
+
+  payment-service:
+    image: openjdk:17-jdk-slim
+    container_name: jamanas-payment-service
+    working_dir: /app
+    volumes:
+      - ./backend/payment-service:/app
+    ports:
+      - "8004:8004"
+    command: ["mvn", "spring-boot:run"]
+    depends_on:
+      - mysql
+      - service-registry
+    networks:
+      - jamanas-network
+
+  angular-frontend:
+    image: node:18-alpine
+    container_name: jamanas-frontend
+    working_dir: /app
+    volumes:
+      - ./frontend/jamanas-angular:/app
+    ports:
+      - "4200:4200"
+    command: sh -c "npm install && ng serve --host 0.0.0.0"
+    depends_on:
+      - api-gateway
+    networks:
+      - jamanas-network
+
+volumes:
+  mysql_data:
+
+networks:
+  jamanas-network:
+    driver: bridge

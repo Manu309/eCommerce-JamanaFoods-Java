@@ -1,0 +1,45 @@
+﻿<section class="hero">
+  <div class="hero-content">
+    <h1>Jamana's Home Made Food</h1>
+    <p>Authentic South Indian Sweets & Snacks</p>
+    <p class="tagline">Made fresh with pure ghee and traditional recipes</p>
+    <a routerLink="/products" class="btn btn-primary">Shop Now</a>
+  </div>
+</section>
+
+<section class="categories">
+  <div class="container">
+    <h2>Shop by Category</h2>
+    <div class="category-grid">
+      <div class="category-card">
+        <h3>Sweets</h3>
+        <p>Laddus, Katlis, Kajas & more</p>
+        <a [routerLink]="['/products']" [queryParams]="{category: 'Sweets'}">Browse →</a>
+      </div>
+      <div class="category-card">
+        <h3>Snacks</h3>
+        <p>Murukulu, Mixture, Chekkalu & more</p>
+        <a [routerLink]="['/products']" [queryParams]="{category: 'Snacks'}">Browse →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="featured-products">
+  <div class="container">
+    <h2>Featured Products</h2>
+    <div class="product-grid">
+      <div *ngFor="let product of featuredProducts" class="product-card">
+        <div class="product-image">
+          <img [src]="product.imageUrl || 'assets/placeholder.png'" [alt]="product.name">
+        </div>
+        <div class="product-info">
+          <h3>{{ product.name }}</h3>
+          <p class="price">${{ product.price }}</p>
+          <p class="description">{{ product.description }}</p>
+          <a [routerLink]="['/products', product.id]" class="btn btn-small">View Details</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

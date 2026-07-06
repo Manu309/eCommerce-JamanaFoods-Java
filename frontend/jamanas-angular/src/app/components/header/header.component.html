@@ -1,0 +1,19 @@
+<header class="navbar">
+  <div class="container">
+    <div class="navbar-brand">
+      <a routerLink="/" class="logo">Jamana's Home Made Food</a>
+    </div>
+    <nav class="navbar-menu">
+      <a routerLink="/home" routerLinkActive="active">Home</a>
+      <a routerLink="/products" routerLinkActive="active">Shop</a>
+      <a routerLink="/cart" routerLinkActive="active">Cart</a>
+      <div *ngIf="!isLoggedIn" class="auth-links">
+        <a routerLink="/login" routerLinkActive="active">Login</a>
+        <a routerLink="/register" routerLinkActive="active" class="register-btn">Register</a>
+      </div>
+      <div *ngIf="isLoggedIn" class="auth-links">
+        <button (click)="logout()" class="logout-btn">Logout</button>
+      </div>
+    </nav>
+  </div>
+</header>

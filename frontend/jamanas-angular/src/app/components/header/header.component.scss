@@ -1,0 +1,85 @@
+.navbar {
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .navbar-brand {
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #333;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+
+      &:hover {
+        color: #d4a574;
+      }
+    }
+  }
+
+  .navbar-menu {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+
+    a, button {
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      border: none;
+      background: none;
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 4px;
+
+      &:hover,
+      &.active {
+        color: #d4a574;
+      }
+    }
+
+    .auth-links {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+
+      .register-btn {
+        background-color: #d4a574;
+        color: white !important;
+        padding: 8px 16px;
+        border-radius: 4px;
+        font-weight: 600;
+
+        &:hover {
+          background-color: #c19558;
+          color: white !important;
+        }
+      }
+
+      .logout-btn {
+        background-color: #e74c3c;
+        color: white !important;
+        padding: 8px 16px;
+        border-radius: 4px;
+        font-weight: 600;
+
+        &:hover {
+          background-color: #c0392b;
+        }
+      }
+    }
+  }
+}

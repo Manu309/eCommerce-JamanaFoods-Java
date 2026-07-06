@@ -1,0 +1,77 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### IntelliJ IDEA ###
+.idea/modules.xml
+.idea/jarRepositories.xml
+.idea/compiler.xml
+.idea/libraries/
+*.iws
+*.iml
+*.ipr
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+
+### Angular ###
+frontend/jamanas-angular/node_modules/
+frontend/jamanas-angular/dist/
+frontend/jamanas-angular/.angular/
+frontend/jamanas-angular/npm-debug.log*
+frontend/jamanas-angular/yarn-error.log*
+
+### Database ###
+*.db
+*.sqlite
+
+### Environment ###
+.env
+.env.local
+.env.*.local
+
+### Logs ###
+*.log
+logs/
+
+### Dependencies ###
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+### Coverage ###
+coverage/
+.nyc_output/
+
+### Cache ###
+.cache/
+.parcel-cache/
+
+### Backup ###
+*.bak
+*.backup
+*~
